@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Master</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="master-page">
+
+    <header class="topbar">
+        <div>
+            <h2>Hostel Room Allocation</h2>
+            <p>Admin Portal</p>
+        </div>
+
+        <a href="/admin-dashboard" class="back-btn">
+    Admin Dashboard
+</a>
+    </header>
+
+    <div class="master-container">
+
+        <div class="master-box">
+
+            <h1>Student Master</h1>
+
+            <p class="master-subtitle">
+                Manage student details
+            </p>
+
+            <form action="/save-student" method="POST">
+
+                <div class="form-group">
+                    <label>Student Name</label>
+                    <input type="text" name="student_name" placeholder="Enter Student Name" required>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label>UG / PG</label>
+
+                        <select name="ug_pg" id="course" onchange="changeYear()" required>
+                            <option value="">Select</option>
+                            <option value="UG">UG</option>
+                            <option value="PG">PG</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Department</label>
+
+                        <select name="department" required>
+                            <option value="">Select Department</option>
+                            <option>BCA</option>
+                            <option>B.Sc CS</option>
+                            <option>B.Com</option>
+                            <option>BBA</option>
+                            <option>BA English</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label>Studying Year</label>
+
+                        <select name="studying_year" id="year" required>
+                            <option value="">Select Year</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Room No</label>
+                        <input type="text" name="room_no" placeholder="Enter Room No">
+                    </div>
+
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" name="username" placeholder="Create Username" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" name="password" placeholder="Create Password" required>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="save-btn">
+                    Save Student
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function changeYear(){
+
+    let course = document.getElementById("course").value;
+    let year = document.getElementById("year");
+
+    year.innerHTML = "";
+
+    if(course === "UG"){
+        year.innerHTML = `
+            <option value="I">I</option>
+            <option value="II">II</option>
+            <option value="III">III</option>
+        `;
+    }
+
+    else if(course === "PG"){
+        year.innerHTML = `
+            <option value="I">I</option>
+            <option value="II">II</option>
+        `;
+    }
+
+    else{
+        year.innerHTML = `<option value="">Select Year</option>`;
+    }
+}
+</script>
+
+</body>
+</html>

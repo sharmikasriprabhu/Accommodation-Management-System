@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hostel Allocation</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .master-subtitle {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .save-btn {
+            margin-top: 10px;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="master-page">
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="topbar">
+
+        <div>
+            <h2>Hostel Room Allocation</h2>
+            <p>Student Portal</p>
+        </div>
+
+        <a href="/student-dashboard" class="back-btn">
+            Student Dashboard
+        </a>
+
+    </header>
+
+
+    <!-- ================= CONTENT ================= -->
+
+    <div class="master-container">
+
+        <div class="master-box">
+
+            <h1>Hostel Allocation</h1>
+
+            <p class="master-subtitle">
+                Select hostel and floor to view available rooms
+            </p>
+
+
+            <form action="/available-rooms" method="POST">
+
+                <!-- Academic Year -->
+
+                <div class="form-group">
+
+                    <label>Academic Year</label>
+
+                    <select name="academic_year" required>
+
+                        <option value="2026-2027">
+                            2026-2027
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Hostel -->
+
+                <div class="form-group">
+
+                    <label>Hostel Name</label>
+
+                    <select
+                        name="hostel_name"
+                        id="hostel_name"
+                        required
+                        onchange="updateFloors()"
+                    >
+
+                        <option value="">
+                            Select Hostel
+                        </option>
+
+                        {% for h in hostels %}
+
+                        <option value="{{ h[0] }}">
+                            {{ h[0] }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- Floor -->
+
+                <div class="form-group">
+
+                    <label>Floor</label>
+
+                    <select
+                        name="floor_no"
+                        id="floor_no"
+                        required
+                    >
+
+                        <option value="">
+                            Select Floor
+                        </option>
+
+                        <option value="0">
+                            Ground Floor
+                        </option>
+
+                        <option value="1">
+                            First Floor
+                        </option>
+
+                        <option
+                            value="2"
+                            id="sports-wing"
+                            style="display:none;"
+                        >
+                            Sports Wing
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Button -->
+
+                <button type="submit" class="save-btn">
+                    Show Available Rooms
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+function updateFloors() {
+
+    const hostel =
+        document.getElementById("hostel_name").value;
+
+    const sportsWing =
+        document.getElementById("sports-wing");
+
+    const floor =
+        document.getElementById("floor_no");
+
+    // Reset floor selection
+    floor.value = "";
+
+    // Sports Wing only for Main Hostel
+    if (hostel === "Main Hostel") {
+
+        sportsWing.style.display = "block";
+
+    } else {
+
+        sportsWing.style.display = "none";
+
+    }
+}
+
+</script>
+
+</body>
+</html>

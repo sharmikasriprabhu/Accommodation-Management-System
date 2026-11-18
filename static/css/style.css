@@ -1,0 +1,339 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #f4f6f9;
+}
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-box {
+    width: 400px;
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.login-box h1 {
+    text-align: center;
+    color: #17365d;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.login-box label {
+    display: block;
+    margin-bottom: 7px;
+    color: #333;
+    font-weight: bold;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+}
+
+.login-box input:focus {
+    border-color: #17365d;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 13px;
+    background: #17365d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.login-box button:hover {
+    background: #0f2744;
+}
+
+.error {
+    background: #ffe5e5;
+    color: #c62828;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+/* Dashboard */
+
+.dashboard {
+    min-height: 100vh;
+    background: #f4f6f9;
+}
+
+.topbar {
+    background: #17365d;
+    color: white;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topbar h2 {
+    margin-bottom: 5px;
+}
+
+.topbar p {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.logout-btn {
+    color: white;
+    text-decoration: none;
+    background: #c0392b;
+    padding: 10px 20px;
+    border-radius: 7px;
+}
+
+.dashboard-content {
+    padding: 45px 60px;
+}
+
+.welcome {
+    margin-bottom: 35px;
+}
+
+.welcome h1 {
+    color: #17365d;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    color: #666;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+}
+
+.card h3 {
+    color: #17365d;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.card a {
+    display: inline-block;
+    background: #17365d;
+    color: white;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 7px;
+}
+
+.card a:hover {
+    background: #0f2744;
+}
+/* Allocation Page */
+
+.allocation-page {
+    min-height: 100vh;
+    background: #f4f6f9;
+}
+
+.back-btn {
+    color: white;
+    text-decoration: none;
+    background: #34495e;
+    padding: 10px 20px;
+    border-radius: 7px;
+}
+
+.allocation-container {
+    display: flex;
+    justify-content: center;
+    padding: 45px 20px;
+}
+
+.allocation-box {
+    width: 650px;
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 6px 22px rgba(0,0,0,0.08);
+}
+
+.allocation-box h1 {
+    color: #17365d;
+    margin-bottom: 8px;
+}
+
+.allocation-subtitle {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: white;
+    outline: none;
+}
+
+.form-group select:focus {
+    border-color: #17365d;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.avail-btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: #17365d;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.avail-btn:hover {
+    background: #0f2744;
+}
+/* Master Page */
+
+.master-page {
+    min-height: 100vh;
+    background: #f4f6f9;
+}
+
+.master-container {
+    max-width: 950px;
+    margin: auto;
+    padding: 45px 20px;
+}
+
+.master-box {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 6px 22px rgba(0,0,0,0.08);
+}
+
+.master-box h1 {
+    color: #17365d;
+    margin-bottom: 8px;
+}
+
+.master-subtitle {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.master-box input,
+.master-box select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    background: white;
+}
+
+.master-box input:focus,
+.master-box select:focus {
+    border-color: #17365d;
+}
+
+.save-btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: #17365d;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.save-btn:hover {
+    background: #0f2744;
+}
+
+.room-info {
+    background: white;
+    margin-top: 25px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 6px 22px rgba(0,0,0,0.06);
+}
+
+.room-info h2 {
+    color: #17365d;
+    margin-bottom: 10px;
+}
+
+.room-info p {
+    color: #666;
+}
+
+.capacity-list {
+    margin-top: 18px;
+}
+
+.capacity-list div {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    color: #444;
+}

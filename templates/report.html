@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Hostel Allocation Reports</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #fbe4dc,
+                    #f7d8e8
+                );
+
+            padding: 35px 20px;
+
+        }
+
+
+        .container {
+
+            max-width: 1000px;
+
+            margin: auto;
+
+        }
+
+
+        /* =========================================
+           HEADER
+        ========================================= */
+
+        .page-header {
+
+            text-align: center;
+
+            margin-bottom: 35px;
+
+        }
+
+
+        .page-header h1 {
+
+            margin: 0;
+
+            color: #8b2332;
+
+            font-size: 30px;
+
+            font-weight: 700;
+
+        }
+
+
+        .page-header p {
+
+            margin-top: 10px;
+
+            color: #666;
+
+            font-size: 15px;
+
+        }
+
+
+        /* =========================================
+           HOSTEL GRID
+        ========================================= */
+
+        .hostel-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    auto-fit,
+                    minmax(260px, 1fr)
+                );
+
+            gap: 24px;
+
+        }
+
+
+        /* =========================================
+           HOSTEL CARD
+        ========================================= */
+
+        .hostel-card {
+
+            background: white;
+
+            border-radius: 20px;
+
+            padding: 28px 22px;
+
+            text-align: center;
+
+            box-shadow:
+                0 8px 25px
+                rgba(0, 0, 0, 0.10);
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+
+        }
+
+
+        .hostel-card:hover {
+
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 12px 30px
+                rgba(0, 0, 0, 0.14);
+
+        }
+
+
+        /* =========================================
+           ICON
+        ========================================= */
+
+        .hostel-icon {
+
+            width: 65px;
+
+            height: 65px;
+
+            margin:
+                0 auto 15px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background: #f9e4df;
+
+            font-size: 30px;
+
+        }
+
+
+        /* =========================================
+           HOSTEL NAME
+        ========================================= */
+
+        .hostel-card h2 {
+
+            margin: 8px 0 6px;
+
+            color: #8b2332;
+
+            font-size: 21px;
+
+        }
+
+
+        .hostel-number {
+
+            color: #777;
+
+            font-size: 14px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        /* =========================================
+           DOWNLOAD BUTTON
+        ========================================= */
+
+        .download-btn {
+
+            display: inline-block;
+
+            text-decoration: none;
+
+            background: #8b2332;
+
+            color: white;
+
+            padding:
+                11px 22px;
+
+            border-radius: 25px;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            transition:
+                background 0.2s ease;
+
+        }
+
+
+        .download-btn:hover {
+
+            background: #701b28;
+
+        }
+
+
+        /* =========================================
+           BACK BUTTON
+        ========================================= */
+
+        .back-btn {
+
+            display: block;
+
+            width: fit-content;
+
+            margin:
+                35px auto 0;
+
+            padding:
+                10px 20px;
+
+            border:
+                1px solid #8b2332;
+
+            border-radius: 25px;
+
+            text-decoration: none;
+
+            color: #8b2332;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            background: white;
+
+        }
+
+
+        .back-btn:hover {
+
+            background: #8b2332;
+
+            color: white;
+
+        }
+
+
+        /* =========================================
+           NO HOSTEL MESSAGE
+        ========================================= */
+
+        .no-hostel {
+
+            background: white;
+
+            border-radius: 18px;
+
+            padding: 35px;
+
+            text-align: center;
+
+            color: #777;
+
+            box-shadow:
+                0 8px 25px
+                rgba(0, 0, 0, 0.08);
+
+        }
+
+
+        /* =========================================
+           MOBILE
+        ========================================= */
+
+        @media (max-width: 600px) {
+
+            body {
+
+                padding: 25px 15px;
+
+            }
+
+
+            .page-header h1 {
+
+                font-size: 25px;
+
+            }
+
+
+            .hostel-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <!-- =========================================
+         PAGE HEADER
+    ========================================= -->
+
+    <div class="page-header">
+
+        <h1>
+            Hostel Allocation Reports
+        </h1>
+
+        <p>
+            Generate a separate PDF report for each hostel
+        </p>
+
+    </div>
+
+
+
+    <!-- =========================================
+         HOSTEL CARDS
+    ========================================= -->
+
+    {% if hostels %}
+
+    <div class="hostel-grid">
+
+
+        {% for hostel in hostels %}
+
+
+        <div class="hostel-card">
+
+
+            <div class="hostel-icon">
+                🏫
+            </div>
+
+
+            <h2>
+                {{ hostel[1] }}
+            </h2>
+
+
+            <div class="hostel-number">
+
+                Hostel No:
+                <strong>{{ hostel[0] }}</strong>
+
+            </div>
+
+
+            <!-- DOWNLOAD PDF -->
+
+            <a
+                href="{{ url_for(
+                    'download_report',
+                    hostel_no=hostel[0]
+                ) }}"
+                class="download-btn"
+            >
+
+                📄 Download PDF
+
+            </a>
+
+
+        </div>
+
+
+        {% endfor %}
+
+
+    </div>
+
+
+    {% else %}
+
+
+    <!-- =========================================
+         NO HOSTEL
+    ========================================= -->
+
+    <div class="no-hostel">
+
+        No hostel records found.
+
+    </div>
+
+
+    {% endif %}
+
+
+
+    <!-- =========================================
+         BACK TO DASHBOARD
+    ========================================= -->
+
+    <a
+        href="{{ url_for('admin_dashboard') }}"
+        class="back-btn"
+    >
+
+        ← Back to Dashboard
+
+    </a>
+
+
+</div>
+
+
+</body>
+
+</html>

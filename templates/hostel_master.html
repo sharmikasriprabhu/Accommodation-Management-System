@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hostel Master</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="master-page">
+
+        <header class="topbar">
+            <div>
+                <h2>Hostel Room Allocation</h2>
+                <p>Admin Portal</p>
+            </div>
+
+           <a href="/admin-dashboard" class="back-btn">
+    Admin Dashboard
+</a>
+        </header>
+
+
+        <div class="master-container">
+
+            <div class="master-box">
+
+                <h1>Hostel Master</h1>
+
+                <p class="master-subtitle">
+                    Manage hostel and room details
+                </p>
+
+
+               <form action="/save-hostel" method="POST">
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label>Academic Year</label>
+
+                           <select name="academic_year">
+    <option value="">Select Academic Year</option>
+    <option>2026 - 2027</option>
+    <option>2027 - 2028</option>
+</select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label>Hostel No</label>
+
+                            <input type="text"
+                            name="hostel_no"
+                             placeholder="Enter Hostel No">
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label>Hostel Name</label>
+
+                            <input type="text"
+       name="hostel_name"
+       placeholder="Enter Hostel Name">
+                        </div>
+
+
+                        <div class="form-group">
+                            <label>Floor No</label>
+
+                           <select name="floor_no">
+    <option value="">Select Floor</option>
+    <option>Ground Floor</option>
+    <option>1st Floor</option>
+    <option>2nd Floor</option>
+    <option>3rd Floor</option>
+</select>
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label>Room No</label>
+
+                            <input type="text"
+       name="room_no"
+       placeholder="Enter Room No">
+
+                        <div class="form-group">
+                            <label>Count</label>
+
+                            <input type="number"
+       name="room_count"
+       value="0"
+       min="0"
+       max="4">
+                        </div>
+
+                    </div>
+
+
+                    <button type="button" class="save-btn">
+                        Save Hostel Details
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <div class="room-info">
+
+                <h2>Room Capacity</h2>
+
+                <p>
+                    Each room can accommodate a maximum of
+                    <strong>4 students.</strong>
+                </p>
+
+                <div class="capacity-list">
+
+                    <div>0 Students → 4 Seats Available</div>
+                    <div>1 Student → 3 Seats Available</div>
+                    <div>2 Students → 2 Seats Available</div>
+                    <div>3 Students → 1 Seat Available</div>
+                    <div>4 Students → Room Full</div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Allocation History</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+        }
+
+        .page {
+            margin-left: 250px;
+            padding: 35px;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: #8b2332;
+            color: white;
+            padding: 25px 18px;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 5px;
+        }
+
+        .sidebar p {
+            opacity: 0.8;
+            margin-bottom: 30px;
+        }
+
+        .menu a {
+            display: block;
+            text-decoration: none;
+            color: white;
+            padding: 13px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+        }
+
+        .menu a:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #8b2332;
+            margin-top: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background: #8b2332;
+            color: white;
+            padding: 13px;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #f8f8f8;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 16px;
+            background: #8b2332;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>Hostel System</h2>
+    <p>Admin Portal</p>
+
+    <div class="menu">
+
+        <a href="/admin-dashboard">🏠 Dashboard</a>
+
+        <a href="/hostel-master">🏨 Hostel Master</a>
+
+        <a href="/student-master">👨‍🎓 Student Master</a>
+
+        <a href="/history">📋 Allocation History</a>
+
+        <a href="/logout">🚪 Logout</a>
+
+    </div>
+
+</div>
+
+<div class="page">
+
+    <a href="/admin-dashboard" class="back-btn">
+        ← Admin Dashboard
+    </a>
+
+    <div class="box">
+
+        <h1>Allocation History</h1>
+
+        <p>
+            Complete hostel room allocation records.
+        </p>
+
+        <table>
+
+            <tr>
+                <th>Username</th>
+                <th>Hostel Name</th>
+                <th>Hostel No</th>
+                <th>Floor</th>
+                <th>Room No</th>
+                <th>Allocation Date</th>
+            </tr>
+
+            {% for row in data %}
+
+            <tr>
+                <td>{{ row[0] }}</td>
+                <td>{{ row[1] }}</td>
+                <td>{{ row[2] }}</td>
+                <td>{{ row[3] }}</td>
+                <td>{{ row[4] }}</td>
+                <td>{{ row[5] }}</td>
+            </tr>
+
+            {% endfor %}
+
+            {% if not data %}
+
+            <tr>
+                <td colspan="6">
+                    No allocation records found.
+                </td>
+            </tr>
+
+            {% endif %}
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

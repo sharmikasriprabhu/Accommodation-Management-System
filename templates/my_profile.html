@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: #17365d;
+            color: white;
+            padding: 25px 18px;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 5px;
+        }
+
+        .sidebar p {
+            opacity: 0.8;
+            margin-bottom: 30px;
+        }
+
+        .menu a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 13px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+        }
+
+        .menu a:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .content {
+            margin-left: 250px;
+            padding: 40px;
+        }
+
+        .profile-box {
+            max-width: 800px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .profile-box h1 {
+            margin-top: 0;
+            color: #17365d;
+            margin-bottom: 25px;
+        }
+
+        .profile-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .profile-item:last-child {
+            border-bottom: none;
+        }
+
+        .label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .value {
+            color: #17365d;
+            font-weight: bold;
+        }
+
+        .not-allocated {
+            color: #b42318;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+    <h2>Hostel System</h2>
+
+    <p>Student Portal</p>
+
+    <div class="menu">
+
+        <a href="/student-dashboard">
+            🏠 Dashboard
+        </a>
+
+        <a href="/my-profile">
+            👤 My Profile
+        </a>
+
+        <a href="/allocation">
+            🛏️ Hostel Allocation
+        </a>
+
+        <a href="/my-room">
+            🔑 My Room
+        </a>
+
+        <a href="/logout">
+            🚪 Logout
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- ================= CONTENT ================= -->
+
+<div class="content">
+
+    <div class="profile-box">
+
+        <h1>My Profile</h1>
+
+        {% if student %}
+
+        <div class="profile-item">
+            <span class="label">Username</span>
+            <span class="value">{{ student[0] }}</span>
+        </div>
+
+        <div class="profile-item">
+            <span class="label">Student Name</span>
+            <span class="value">{{ student[1] }}</span>
+        </div>
+
+        <div class="profile-item">
+            <span class="label">UG / PG</span>
+            <span class="value">{{ student[2] }}</span>
+        </div>
+
+        <div class="profile-item">
+            <span class="label">Department</span>
+            <span class="value">{{ student[3] }}</span>
+        </div>
+
+        <div class="profile-item">
+            <span class="label">Studying Year</span>
+            <span class="value">{{ student[4] }}</span>
+        </div>
+
+        <div class="profile-item">
+            <span class="label">Hostel Name</span>
+            <span class="value">
+                {% if student[5] %}
+                    {{ student[5] }}
+                {% else %}
+                    <span class="not-allocated">Not Allocated</span>
+                {% endif %}
+            </span>
+        </div>
+
+        <div class="profile-item">
+            <span class="label">Hostel No</span>
+            <span class="value">
+                {% if student[6] %}
+                    {{ student[6] }}
+                {% else %}
+                    <span class="not-allocated">Not Allocated</span>
+                {% endif %}
+            </span>
+        </div>
+
+        <div class="profile-item">
+            <span class="label">Floor</span>
+            <span class="value">
+                {% if student[7] is not none %}
+                    {% if student[7] == 0 %}
+                        Ground Floor
+                    {% elif student[7] == 1 %}
+                        First Floor
+                    {% else %}
+                        Sports Wing
+                    {% endif %}
+                {% else %}
+                    <span class="not-allocated">Not Allocated</span>
+                {% endif %}
+            </span>
+        </div>
+
+        <div class="profile-item">
+            <span class="label">Room No</span>
+            <span class="value">
+                {% if student[8] %}
+                    {{ student[8] }}
+                {% else %}
+                    <span class="not-allocated">Not Allocated</span>
+                {% endif %}
+            </span>
+        </div>
+
+        {% else %}
+
+        <p>Student details not found.</p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

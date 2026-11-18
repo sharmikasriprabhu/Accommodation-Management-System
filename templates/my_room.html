@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Room</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="master-page">
+
+    <header class="topbar">
+
+        <div>
+            <h2>Hostel Room Allocation</h2>
+            <p>My Room</p>
+        </div>
+
+        <a href="/student-dashboard" class="back-btn">
+    Student Dashboard
+</a>
+    </header>
+
+
+    <div class="master-container">
+
+        <div class="master-box">
+
+            <h1>My Room Details</h1>
+
+            {% if room %}
+
+                <div class="room-details">
+
+                    <p>
+                        <strong>Student Name:</strong>
+                        {{ session["student_name"] }}
+                    </p>
+
+                    <p>
+                        <strong>Academic Year:</strong>
+                        {{ room[0] }}
+                    </p>
+
+                    <p>
+                        <strong>Hostel Name:</strong>
+                        {{ room[1] }}
+                    </p>
+
+                    <p>
+                        <strong>Hostel No:</strong>
+                        {{ room[2] }}
+                    </p>
+
+                    <p>
+                        <strong>Floor No:</strong>
+                        {{ room[3] }}
+                    </p>
+
+                    <p>
+                        <strong>Room No:</strong>
+                        {{ room[4] }}
+                    </p>
+
+                    <p>
+                        <strong>Allocation Date:</strong>
+                        {{ room[5] }}
+                    </p>
+
+                </div>
+
+            {% else %}
+
+                <p style="text-align:center;">
+                    No room has been allocated yet.
+                </p>
+
+                <br>
+
+                <a href="/allocation" class="save-btn">
+                    Allocate Room
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

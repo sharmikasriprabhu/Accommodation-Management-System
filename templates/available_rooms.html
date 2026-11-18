@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Available Rooms</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="master-page">
+
+    <header class="topbar">
+        <h2>Available Rooms - {{ hostel }}</h2>
+        <a href="/allocation" class="back-btn">Back</a>
+    </header>
+
+    <div class="master-container">
+        <div class="master-box">
+
+            <table border="1" width="100%" cellpadding="10" style="border-collapse:collapse;">
+                <tr style="background:#17365d;color:white;">
+                    <th>Room No</th>
+                    <th>Seats Left</th>
+                    <th>Action</th>
+                </tr>
+
+                {% for room in rooms %}
+                <tr align="center">
+                    <td>{{ room[1] }}</td>
+                    <td>{{ 4 - room[2] }}</td>
+                    <td>
+                        <form action="/allocate-room" method="POST">
+    <input type="hidden" name="hostel_no" value="{{ room[0] }}">
+    <input type="hidden" name="room_no" value="{{ room[1] }}">
+    <button type="submit">Avail</button>
+</form>
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
